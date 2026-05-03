@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TodoApp.MainPage"
+             Title="TodoApp - Александров">
+
+    <VerticalStackLayout Spacing="15" Padding="20" VerticalOptions="Start">
+
+        <Entry x:Name="TaskEntry" 
+               Placeholder="Введите новую задачу" 
+               FontSize="18" />
+
+        <HorizontalStackLayout Spacing="10">
+            <Button x:Name="AddButton" 
+                    Text="Добавить" 
+                    Clicked="AddButton_Clicked"
+                    HorizontalOptions="FillAndExpand" />
+            <Button x:Name="SaveButton" 
+                    Text="Сохранить" 
+                    Clicked="SaveButton_Clicked"
+                    HorizontalOptions="FillAndExpand" />
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="TasksListView" HeightRequest="400">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout Spacing="10" Padding="5">
+                        <CheckBox IsChecked="{Binding IsCompleted}" />
+                        <Label Text="{Binding Title}" 
+                               VerticalOptions="Center"
+                               FontSize="16" />
+                        <Button Text="Удалить" 
+                                Command="{Binding DeleteCommand}"
+                                BackgroundColor="Red"
+                                TextColor="White"
+                                VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>
